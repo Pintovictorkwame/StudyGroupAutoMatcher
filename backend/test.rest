@@ -1,0 +1,109 @@
+### User Authentication and Management Endpoints
+
+@baseUrl = http://localhost:5000
+
+### 1. Register a New User
+# @name register
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+  "name": "John doe",
+  "email": "johndoe@example.com",
+  "password": "SecurePassword123",
+  "level": "junior",
+  "study_preference": "discussion",
+  "pace": "fast"
+}
+
+### 2. Login User
+# @name login
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "johndoe@example.com",
+  "password": "SecurePassword123"
+}
+
+### 3. Add Course to Profile (Requires valid token)
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjIsImlhdCI6MTc3MTYxNjIxMCwiZXhwIjoxNzc0MjA4MjEwfQ.bZBvlsECzCwa-3rMaZHAUpEH_CSICwIZmkapJ8t6FZU
+POST {{baseUrl}}/api/users/addcourse
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "course_code": "CS202"
+}
+
+### 4. Edit Availability Schedule (Requires valid token)
+POST {{baseUrl}}/api/users/editschedule
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "schedule": [
+    { "day_of_week": 5, "start_time": "09:00:00", "end_time": "12:00:00" },
+    { "day_of_week": 6, "start_time": "17:00:00", "end_time": "23:00:00" }
+  ]
+}
+
+### 5. Filter Users by Course Code (Protected)
+POST {{baseUrl}}/api/users/filter
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "course_code": "CS101"
+}
+
+### 6. Get All Registered Students (Protected)
+GET {{baseUrl}}/api/users/getallstudents
+Authorization: Bearer {{token}}
+
+### 7. Filter Students by Level (Protected)
+POST {{baseUrl}}/api/users/filterlevel
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "level": "junior"
+}
+
+### 8. Create a Study Group (Protected)
+POST {{baseUrl}}/api/users/creategroup
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "group_name": "CS102 Masterminds",
+  "group_description": "A group for intense CS102 study sessions.",
+  "course_id": 2,
+  "max_members": 4
+}
+
+### 9. Join a Study Group (Protected)
+# Assuming group_id 1 was created above
+POST {{baseUrl}}/api/users/joingroup
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "group_id": 1
+}
+
+### 10. Get Group Members (Protected)
+GET {{baseUrl}}/api/users/groups/1/members
+Authorization: Bearer {{token}}
+
+### 11. GET RECOMMENDED MATCHES (Core Algorithm)
+# Finds top 5 partners for CS101 based on overlap, preference, and pace
+GET {{baseUrl}}/api/matches/CS202
+Authorization: Bearer {{token}}
+
+### 9. Access Protected Profile Test Route
+GET {{baseUrl}}/api/users/profile
+Authorization: Bearer {{token}}
+
+### 10. Health Check
+GET {{baseUrl}}/
